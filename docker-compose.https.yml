@@ -1,0 +1,37 @@
+# Serves the API over HTTPS through Caddy, which gets and renews the certificate. See DEPLOYMENT.md.
+# To use it, set these two in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.https.yml
+#   OCR_DOMAIN=ocr.example.com
+
+services:
+  api:
+    ports: !reset []  # reachable only through Caddy
+
+  caddy:
+    # Caddy's image can be older than Alpine's latest security updates.
+    build:
+      dockerfile_inline: |
+        FROM caddy:2.11.9@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+        RUN apk upgrade --no-cache
+    image: ocr-service-caddy
+    environment:
+      OCR_DOMAIN: ${OCR_DOMAIN:?set it in .env}
+    ports: ["80:80", "443:443"]
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data"]
+    networks: [edge]
+    depends_on:
+      api: { condition: service_healthy }
+    read_only: true
+    tmpfs: ["/config", "/tmp"]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: "1"
+    pids_limit: 512
+    restart: unless-stopped
+    logging: { driver: json-file, options: { max-size: 10m, max-file: "5" } }
+
+volumes:
+  caddy-data:

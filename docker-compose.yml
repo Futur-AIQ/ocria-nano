@@ -1,0 +1,233 @@
+name: ocr-service
+
+x-app-environment: &app-environment
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  # Reachable only from the backend network.
+  METRICS_PORT: "9100"
+  POSTGRES_HOST: postgres
+  POSTGRES_DB: ${POSTGRES_DB:-ocr}
+  POSTGRES_USER: ${POSTGRES_USER:-ocr}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+  DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+  DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-10}
+  REDIS_HOST: redis
+  REDIS_PASSWORD: ${REDIS_PASSWORD:?set it in .env}
+  S3_ENDPOINT_URL: http://seaweedfs:8333
+  S3_REGION: ${S3_REGION:-us-east-1}
+  S3_BUCKET: ${S3_BUCKET:-ocr-documents}
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY:?set it in .env}
+  S3_SECRET_KEY: ${S3_SECRET_KEY:?set it in .env}
+  JOB_MAX_ATTEMPTS: ${JOB_MAX_ATTEMPTS:-3}
+  DOCUMENT_PASSWORD_KEY: ${DOCUMENT_PASSWORD_KEY:?set it in .env}
+
+x-app-hardening: &app-hardening
+  read_only: true
+  tmpfs: ["/tmp:size=64m"]
+  pids_limit: 512
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "5" }
+
+services:
+  api:
+    <<: *app-hardening
+    build: { context: ., dockerfile: docker/Dockerfile, target: api }
+    image: ocr-service-api
+    environment:
+      <<: *app-environment
+      DOCS_ENABLED: ${DOCS_ENABLED:-true}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-[]}
+      READINESS_TIMEOUT_SECONDS: ${READINESS_TIMEOUT_SECONDS:-3}
+      API_KEY_PEPPER: ${API_KEY_PEPPER:?set it in .env}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+      REQUESTS_PER_MINUTE: ${REQUESTS_PER_MINUTE:-60}
+      MAX_QUEUED_JOBS_PER_CLIENT: ${MAX_QUEUED_JOBS_PER_CLIENT:-100}
+      MAX_QUEUED_JOBS_TOTAL: ${MAX_QUEUED_JOBS_TOTAL:-1000}
+    # Uploads are buffered on disk: /tmp is memory, and ten large uploads would fill it.
+    volumes: ["upload-buffer:/var/lib/ocr-uploads"]
+    ports: ["${API_BIND:-127.0.0.1}:${API_PORT:-8000}:8000"]
+    networks: [edge, backend]
+    depends_on:
+      init: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    mem_limit: ${API_MEMORY:-512m}
+    memswap_limit: ${API_MEMORY:-512m}
+    cpus: ${API_CPUS:-1}
+    restart: unless-stopped
+    stop_grace_period: 40s
+    logging: *logging
+
+  worker:
+    <<: *app-hardening
+    build: { context: ., dockerfile: docker/Dockerfile, target: worker }
+    image: ocr-service-worker
+    command: ["celery", "-A", "app.worker.celery_app", "--quiet", "worker", "--concurrency=${OCR_WORKER_CONCURRENCY:-2}", "--without-gossip", "--without-mingle"]
+    environment:
+      <<: *app-environment
+      OCR_BACKEND: ${OCR_BACKEND:-ocria-nano}
+      OCR_THREADS: ${OCR_THREADS:-1}
+      OCR_PARALLEL_PAGES: ${OCR_PARALLEL_PAGES:-1}
+      MAX_PAGES: ${MAX_PAGES:-200}
+      MAX_IMAGE_PIXELS: ${MAX_IMAGE_PIXELS:-100000000}
+      MAX_TABLE_CELLS: ${MAX_TABLE_CELLS:-500000}
+      CONVERSION_TIMEOUT_SECONDS: ${CONVERSION_TIMEOUT_SECONDS:-120}
+      OCR_TIMEOUT_SECONDS: ${OCR_TIMEOUT_SECONDS:-600}
+      PROCESS_MEMORY_BYTES: ${PROCESS_MEMORY_BYTES:-3221225472}
+      PROMETHEUS_MULTIPROC_DIR: /tmp/metrics
+      JOB_LEASE_SECONDS: ${JOB_LEASE_SECONDS:-120}
+      JOB_RETRY_DELAY_SECONDS: ${JOB_RETRY_DELAY_SECONDS:-30}
+    # Documents are unpacked here, because /tmp is memory.
+    volumes: ["worker-files:/var/lib/ocr-work"]
+    # No route to the internet: Office files can ask the converter to fetch remote content.
+    networks: [backend]
+    depends_on:
+      init: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.worker.celery_app inspect ping -d celery@$$HOSTNAME --timeout 5"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 20s
+    mem_limit: ${WORKER_MEMORY:-4g}
+    memswap_limit: ${WORKER_MEMORY:-4g}
+    cpus: ${WORKER_CPUS:-2}
+    # If the whole machine runs out of memory, a document is stopped before a database or anything
+    # else that runs there.
+    oom_score_adj: 500
+    restart: unless-stopped
+    # Docker waits for running jobs. One that takes longer is started again by another worker.
+    stop_grace_period: 2m
+    logging: *logging
+
+  # Gives the jobs of dead workers to others, and deletes old files.
+  maintenance:
+    <<: *app-hardening
+    build: { context: ., dockerfile: docker/Dockerfile, target: api }
+    image: ocr-service-api
+    command: ["python", "-m", "app.worker.maintenance"]
+    environment:
+      <<: *app-environment
+      TMPDIR: /tmp
+      RECOVERY_INTERVAL_SECONDS: ${RECOVERY_INTERVAL_SECONDS:-15}
+      CLEANUP_INTERVAL_SECONDS: ${CLEANUP_INTERVAL_SECONDS:-3600}
+      UPLOAD_RETENTION_HOURS: ${UPLOAD_RETENTION_HOURS:-24}
+      RESULT_RETENTION_HOURS: ${RESULT_RETENTION_HOURS:-168}
+    networks: [backend]
+    depends_on:
+      init: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD-SHELL", "test -n \"$$(find /tmp/maintenance-alive -mmin -10)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: "0.5"
+    restart: unless-stopped
+    stop_grace_period: 1m
+    logging: *logging
+
+  # Runs once per start: applies migrations and creates the storage bucket.
+  init:
+    <<: *app-hardening
+    build: { context: ., dockerfile: docker/Dockerfile, target: api }
+    image: ocr-service-api
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli init-storage"]
+    environment: *app-environment
+    networks: [backend]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      seaweedfs: { condition: service_healthy }
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: "1"
+    restart: "no"
+    logging: *logging
+
+  postgres:
+    image: postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ocr}
+      POSTGRES_USER: ${POSTGRES_USER:-ocr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes: ["postgres-data:/var/lib/postgresql"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${POSTGRES_MEMORY:-1g}
+    memswap_limit: ${POSTGRES_MEMORY:-1g}
+    cpus: ${POSTGRES_CPUS:-1}
+    pids_limit: 512
+    restart: unless-stopped
+    stop_grace_period: 1m
+    logging: *logging
+
+  redis:
+    image: redis:8.8.6-trixie@sha256:21936f689294e38107b841665d8c454d15d369a769c3ffdd36df16e82ac6c413
+    # noeviction: Redis holds the job queue, so it must refuse writes rather than drop jobs.
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set it in .env}
+      REDISCLI_AUTH: ${REDIS_PASSWORD:?set it in .env}
+    volumes: ["redis-data:/data"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: ${REDIS_MEMORY:-512m}
+    memswap_limit: ${REDIS_MEMORY:-512m}
+    cpus: ${REDIS_CPUS:-1}
+    pids_limit: 512
+    restart: unless-stopped
+    logging: *logging
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
+    # Only the S3 port checks credentials, so every other SeaweedFS service listens on loopback.
+    command: ["server", "-ip=127.0.0.1", "-ip.bind=127.0.0.1", "-s3", "-s3.ip.bind=0.0.0.0", "-s3.port=8333", "-s3.port.iceberg=0", "-s3.port.lance=0"]
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?set it in .env}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?set it in .env}
+    volumes: ["seaweedfs-data:/data"]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8333/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: ${STORAGE_MEMORY:-1g}
+    memswap_limit: ${STORAGE_MEMORY:-1g}
+    cpus: ${STORAGE_CPUS:-1}
+    pids_limit: 512
+    restart: unless-stopped
+    stop_grace_period: 1m  # it takes about 25 s to shut down cleanly
+    logging: *logging
+
+networks:
+  edge:
+  backend:
+    internal: true
+
+volumes:
+  postgres-data:
+  redis-data:
+  seaweedfs-data:
+  upload-buffer:
+  worker-files:

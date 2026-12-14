@@ -1,0 +1,310 @@
+{
+ "hardware": {
+  "date": "2026-12-13T00:26:51+00:00",
+  "processor": "Apple M5 Pro",
+  "architecture": "arm64",
+  "system": "macOS-27.0.1-arm64-arm-64bit",
+  "docker": "29.8.2, 18 processors, 8317267968 bytes of memory",
+  "power": "Now drawing from 'Battery Power'",
+  "other_containers": "6"
+ },
+ "setups": [
+  {
+   "containers": 1,
+   "jobs": 1,
+   "pages": 1,
+   "threads": 1,
+   "cores": 1,
+   "runs": [
+    {
+     "pages_per_second": 0.8991773005388011,
+     "seconds_per_document": 8.892299785249996,
+     "cores_used": 0.998464963851527,
+     "cpu_seconds_per_page": 1.1104205625,
+     "peak_memory_mb": 650.34375,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 0.8302055232146545,
+     "seconds_per_document": 9.630095603375011,
+     "cores_used": 0.9984160067775905,
+     "cpu_seconds_per_page": 1.2026130625,
+     "peak_memory_mb": 646.9921875,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 0.845163330983075,
+     "seconds_per_document": 9.460223592624999,
+     "cores_used": 0.998398706012682,
+     "cpu_seconds_per_page": 1.1813085937499999,
+     "peak_memory_mb": 672.015625,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 2,
+   "pages": 1,
+   "threads": 1,
+   "cores": 2,
+   "runs": [
+    {
+     "pages_per_second": 1.7155804107415813,
+     "seconds_per_document": 9.29597136875,
+     "cores_used": 1.9919478697302961,
+     "cpu_seconds_per_page": 1.1610926874999998,
+     "peak_memory_mb": 1162.06640625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.6620244678567713,
+     "seconds_per_document": 9.589704024875005,
+     "cores_used": 1.991637861488699,
+     "cpu_seconds_per_page": 1.198320421875,
+     "peak_memory_mb": 1178.28515625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.6626053633934463,
+     "seconds_per_document": 9.601136530499986,
+     "cores_used": 1.9937735169358826,
+     "cpu_seconds_per_page": 1.1991862656249999,
+     "peak_memory_mb": 1141.34375,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 1,
+   "pages": 2,
+   "threads": 1,
+   "cores": 2,
+   "runs": [
+    {
+     "pages_per_second": 1.6611865679153548,
+     "seconds_per_document": 4.8104643668750136,
+     "cores_used": 1.9756217496873207,
+     "cpu_seconds_per_page": 1.189283484375,
+     "peak_memory_mb": 1020.80859375,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.6019435981190078,
+     "seconds_per_document": 4.988307356500016,
+     "cores_used": 1.9631529944493404,
+     "cpu_seconds_per_page": 1.22548196875,
+     "peak_memory_mb": 950.671875,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.5777004271796469,
+     "seconds_per_document": 5.064015283374971,
+     "cores_used": 1.95984089285617,
+     "cpu_seconds_per_page": 1.2422135781249999,
+     "peak_memory_mb": 997.3125,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 1,
+   "pages": 1,
+   "threads": 2,
+   "cores": 2,
+   "runs": [
+    {
+     "pages_per_second": 1.3517932530224512,
+     "seconds_per_document": 5.912965263249994,
+     "cores_used": 1.5833244305074559,
+     "cpu_seconds_per_page": 1.1712770625,
+     "peak_memory_mb": 643.58203125,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.2893361345235301,
+     "seconds_per_document": 6.199262945749979,
+     "cores_used": 1.5773882312782148,
+     "cpu_seconds_per_page": 1.223411171875,
+     "peak_memory_mb": 645.05859375,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.2778292492279966,
+     "seconds_per_document": 6.255161898875002,
+     "cores_used": 1.5757145875729228,
+     "cpu_seconds_per_page": 1.233118265625,
+     "peak_memory_mb": 624.64453125,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 4,
+   "pages": 1,
+   "threads": 1,
+   "cores": 4,
+   "runs": [
+    {
+     "pages_per_second": 3.1760394817438025,
+     "seconds_per_document": 10.047969691999988,
+     "cores_used": 3.9854072895961923,
+     "cpu_seconds_per_page": 1.2548355624999998,
+     "peak_memory_mb": 2185.46484375,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 3.0852214326090746,
+     "seconds_per_document": 10.266649478374973,
+     "cores_used": 3.95807555263788,
+     "cpu_seconds_per_page": 1.2829145781250002,
+     "peak_memory_mb": 2162.625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 3.1803426202981986,
+     "seconds_per_document": 9.984415187125052,
+     "cores_used": 3.9677044654693807,
+     "cpu_seconds_per_page": 1.247571390625,
+     "peak_memory_mb": 2069.70703125,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 2,
+   "jobs": 2,
+   "pages": 1,
+   "threads": 1,
+   "cores": 2,
+   "runs": [
+    {
+     "pages_per_second": 3.1105834783885893,
+     "seconds_per_document": 10.232274452250003,
+     "cores_used": 3.975057834981408,
+     "cpu_seconds_per_page": 1.277913890625,
+     "peak_memory_mb": 2367.95703125,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 3.101815744777948,
+     "seconds_per_document": 10.12632848925,
+     "cores_used": 3.923798322654363,
+     "cpu_seconds_per_page": 1.2650004531249999,
+     "peak_memory_mb": 2270.00390625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 3.140362167173745,
+     "seconds_per_document": 10.082553072124995,
+     "cores_used": 3.952397065429691,
+     "cpu_seconds_per_page": 1.258580015625,
+     "peak_memory_mb": 2302.484375,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 2,
+   "pages": 2,
+   "threads": 1,
+   "cores": 4,
+   "runs": [
+    {
+     "pages_per_second": 3.019832704099286,
+     "seconds_per_document": 5.288594893125001,
+     "cores_used": 3.9138849406935527,
+     "cpu_seconds_per_page": 1.2960601875,
+     "peak_memory_mb": 1774.73046875,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 2.9895378786360665,
+     "seconds_per_document": 5.334866117250002,
+     "cores_used": 3.883826417901615,
+     "cpu_seconds_per_page": 1.2991393906250002,
+     "peak_memory_mb": 1721.43359375,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 2.960560796827537,
+     "seconds_per_document": 5.349938851624955,
+     "cores_used": 3.8891220022124635,
+     "cpu_seconds_per_page": 1.3136436875,
+     "peak_memory_mb": 1786.08203125,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 1,
+   "pages": 4,
+   "threads": 1,
+   "cores": 4,
+   "runs": [
+    {
+     "pages_per_second": 2.8478160054557033,
+     "seconds_per_document": 2.8039609439999964,
+     "cores_used": 3.672014538812662,
+     "cpu_seconds_per_page": 1.28941425,
+     "peak_memory_mb": 1397.8203125,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 2.7880968825330346,
+     "seconds_per_document": 2.864033490874988,
+     "cores_used": 3.666171445479244,
+     "cpu_seconds_per_page": 1.3149368906249999,
+     "peak_memory_mb": 1415.1015625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 2.7574808516651954,
+     "seconds_per_document": 2.8955564387500488,
+     "cores_used": 3.6566720049772536,
+     "cpu_seconds_per_page": 1.3260915312500001,
+     "peak_memory_mb": 1419.7734375,
+     "exact_lines": 1.0
+    }
+   ]
+  },
+  {
+   "containers": 1,
+   "jobs": 1,
+   "pages": 1,
+   "threads": 4,
+   "cores": 4,
+   "runs": [
+    {
+     "pages_per_second": 1.6891010962899529,
+     "seconds_per_document": 4.730310695250019,
+     "cores_used": 2.189198034857557,
+     "cpu_seconds_per_page": 1.296072828125,
+     "peak_memory_mb": 625.73046875,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.7183703727172186,
+     "seconds_per_document": 4.649078673874996,
+     "cores_used": 2.18500971550499,
+     "cpu_seconds_per_page": 1.271559234375,
+     "peak_memory_mb": 626.56640625,
+     "exact_lines": 1.0
+    },
+    {
+     "pages_per_second": 1.7063841804535398,
+     "seconds_per_document": 4.682987455375013,
+     "cores_used": 2.1834055844835074,
+     "cpu_seconds_per_page": 1.279551,
+     "peak_memory_mb": 628.33203125,
+     "exact_lines": 1.0
+    }
+   ]
+  }
+ ]
+}

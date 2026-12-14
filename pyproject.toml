@@ -1,0 +1,71 @@
+[project]
+name = "ocria-nano-service"
+version = "0.1.0"
+description = "Asynchronous OCR microservice built on LiteParse and OCRia-nano"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "boto3>=1.44.23",
+    "celery[redis]>=5.7.0",
+    "cryptography>=51.0.1",
+    "fastapi>=0.168.0",
+    "olefile>=0.47",
+    "prometheus-client>=0.23",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.34",
+    "redis>=5.3.1",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+# Only in the worker image. LiteParse is pinned exactly: each version runs one model version.
+worker = [
+    "liteparse==2.23.3",
+    "pikepdf>=10.18.4",
+    "pillow>=13.0.0",
+]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.10",
+    "testcontainers>=4.15.0",
+]
+load = [
+    "locust>=2.40",
+]
+
+# The service runs from its source tree; it is not built or installed as a package.
+[tool.uv]
+package = false
+default-groups = ["dev", "worker"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "examples"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "ocr: needs LibreOffice and the OCRia-nano model; run in the worker-test image",
+    "stack: starts the complete service with Docker Compose; runs only with STACK_TESTS=1",
+    "integration: needs Docker (real PostgreSQL, Redis and SeaweedFS containers)",
+]

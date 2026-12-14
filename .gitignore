@@ -1,0 +1,14 @@
+# Added by code-review-graph
+.code-review-graph/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+.DS_Store

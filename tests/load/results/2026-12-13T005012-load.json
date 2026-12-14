@@ -1,0 +1,493 @@
+{
+ "hardware": {
+  "date": "2026-12-13T00:50:12+00:00",
+  "processor": "Apple M5 Pro",
+  "architecture": "arm64",
+  "system": "macOS-27.0.1-arm64-arm-64bit",
+  "docker": "29.8.2, 18 processors, 8317267968 bytes of memory",
+  "power": "Now drawing from 'Battery Power'",
+  "other_containers": "6"
+ },
+ "loads": [
+  {
+   "user": "ScanUser",
+   "users": 1,
+   "seconds": 120,
+   "jobs_per_second": 0.3267929084430593,
+   "pages_per_second": 0.6535858168861186,
+   "usage": {
+    "api": {
+     "cores_used": 0.022508020775817258,
+     "peak_memory_mb": 186.6796875
+    },
+    "worker": {
+     "cores_used": 0.7601672794243183,
+     "peak_memory_mb": 673.56640625
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 39,
+     "failures": 0,
+     "per_second": 0.3260595799030227,
+     "average_ms": 2268.455095025641,
+     "p50_ms": 2300.0,
+     "p95_ms": 2300.0,
+     "p99_ms": 2370.0
+    },
+    {
+     "name": "queue wait",
+     "count": 39,
+     "failures": 0,
+     "per_second": 0.3260595799030227,
+     "average_ms": 7.007384615384614,
+     "p50_ms": 8.0,
+     "p95_ms": 10.0,
+     "p99_ms": 10.0
+    },
+    {
+     "name": "result",
+     "count": 39,
+     "failures": 0,
+     "per_second": 0.3260595799030227,
+     "average_ms": 7.12580035901621,
+     "p50_ms": 7.0,
+     "p95_ms": 10.0,
+     "p99_ms": 10.0
+    },
+    {
+     "name": "status",
+     "count": 195,
+     "failures": 0,
+     "per_second": 1.6302978995151134,
+     "average_ms": 4.877091876938394,
+     "p50_ms": 4.0,
+     "p95_ms": 8.0,
+     "p99_ms": 12.0
+    },
+    {
+     "name": "submit",
+     "count": 39,
+     "failures": 0,
+     "per_second": 0.3260595799030227,
+     "average_ms": 22.94184405132117,
+     "p50_ms": 25.0,
+     "p95_ms": 29.0,
+     "p99_ms": 29.0
+    },
+    {
+     "name": "upload to result",
+     "count": 39,
+     "failures": 0,
+     "per_second": 0.3260595799030227,
+     "average_ms": 2571.1180084615826,
+     "p50_ms": 2584.0,
+     "p95_ms": 2584.0,
+     "p99_ms": 2584.0
+    }
+   ]
+  },
+  {
+   "user": "ScanUser",
+   "users": 2,
+   "seconds": 120,
+   "jobs_per_second": 0.6347541140460378,
+   "pages_per_second": 1.2695082280920755,
+   "usage": {
+    "api": {
+     "cores_used": 0.027000644325537924,
+     "peak_memory_mb": 186.6796875
+    },
+    "worker": {
+     "cores_used": 1.5214329403743219,
+     "peak_memory_mb": 1087.0
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 76,
+     "failures": 0,
+     "per_second": 0.6336628221760539,
+     "average_ms": 2388.5212609473742,
+     "p50_ms": 2400.0,
+     "p95_ms": 2600.0,
+     "p99_ms": 2783.0
+    },
+    {
+     "name": "queue wait",
+     "count": 76,
+     "failures": 0,
+     "per_second": 0.6336628221760539,
+     "average_ms": 5.239447368421052,
+     "p50_ms": 4.0,
+     "p95_ms": 9.0,
+     "p99_ms": 9.0
+    },
+    {
+     "name": "result",
+     "count": 76,
+     "failures": 0,
+     "per_second": 0.6336628221760539,
+     "average_ms": 4.802802631556197,
+     "p50_ms": 5.0,
+     "p95_ms": 7.0,
+     "p99_ms": 8.0
+    },
+    {
+     "name": "status",
+     "count": 384,
+     "failures": 0,
+     "per_second": 3.2016647857316403,
+     "average_ms": 4.284251445318669,
+     "p50_ms": 4.0,
+     "p95_ms": 5.0,
+     "p99_ms": 7.0
+    },
+    {
+     "name": "submit",
+     "count": 76,
+     "failures": 0,
+     "per_second": 0.6336628221760539,
+     "average_ms": 16.30289642107049,
+     "p50_ms": 13.0,
+     "p95_ms": 30.0,
+     "p99_ms": 52.0
+    },
+    {
+     "name": "upload to result",
+     "count": 76,
+     "failures": 0,
+     "per_second": 0.6336628221760539,
+     "average_ms": 2586.384781236832,
+     "p50_ms": 2600.0,
+     "p95_ms": 3084.0,
+     "p99_ms": 3084.0
+    }
+   ]
+  },
+  {
+   "user": "ScanUser",
+   "users": 10,
+   "seconds": 120,
+   "jobs_per_second": 0.8307550951517657,
+   "pages_per_second": 1.6615101903035314,
+   "usage": {
+    "api": {
+     "cores_used": 0.05293975305589417,
+     "peak_memory_mb": 186.6796875
+    },
+    "worker": {
+     "cores_used": 1.9943225427579654,
+     "peak_memory_mb": 1128.12890625
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 108,
+     "failures": 0,
+     "per_second": 0.8291564010814619,
+     "average_ms": 2392.252424638904,
+     "p50_ms": 2400.0,
+     "p95_ms": 2500.0,
+     "p99_ms": 2787.0
+    },
+    {
+     "name": "queue wait",
+     "count": 108,
+     "failures": 0,
+     "per_second": 0.8291564010814619,
+     "average_ms": 8468.259481481478,
+     "p50_ms": 8800.0,
+     "p95_ms": 9400.0,
+     "p99_ms": 9800.0
+    },
+    {
+     "name": "result",
+     "count": 108,
+     "failures": 0,
+     "per_second": 0.8291564010814619,
+     "average_ms": 4.854930907388027,
+     "p50_ms": 5.0,
+     "p95_ms": 6.0,
+     "p99_ms": 6.0
+    },
+    {
+     "name": "status",
+     "count": 2360,
+     "failures": 0,
+     "per_second": 18.11860283844676,
+     "average_ms": 4.781280752116014,
+     "p50_ms": 4.0,
+     "p95_ms": 8.0,
+     "p99_ms": 11.0
+    },
+    {
+     "name": "submit",
+     "count": 108,
+     "failures": 0,
+     "per_second": 0.8291564010814619,
+     "average_ms": 18.726600361143635,
+     "p50_ms": 13.0,
+     "p95_ms": 75.0,
+     "p99_ms": 84.0
+    },
+    {
+     "name": "upload to result",
+     "count": 108,
+     "failures": 0,
+     "per_second": 0.8291564010814619,
+     "average_ms": 11125.848310888876,
+     "p50_ms": 11000.0,
+     "p95_ms": 12000.0,
+     "p99_ms": 12000.0
+    }
+   ]
+  },
+  {
+   "user": "TableUser",
+   "users": 10,
+   "seconds": 120,
+   "jobs_per_second": 9.868911376176353,
+   "pages_per_second": 9.868911376176353,
+   "usage": {
+    "api": {
+     "cores_used": 0.13535858681086263,
+     "peak_memory_mb": 191.97265625
+    },
+    "worker": {
+     "cores_used": 0.09075014149709115,
+     "peak_memory_mb": 1128.12890625
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 7.3297306417045665,
+     "p50_ms": 7.0,
+     "p95_ms": 9.0,
+     "p99_ms": 10.0
+    },
+    {
+     "name": "queue wait",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 5.2122859574468094,
+     "p50_ms": 5.0,
+     "p95_ms": 8.0,
+     "p99_ms": 15.0
+    },
+    {
+     "name": "result",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 5.4744946434093045,
+     "p50_ms": 5.0,
+     "p95_ms": 8.0,
+     "p99_ms": 14.0
+    },
+    {
+     "name": "status",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 4.803629976169682,
+     "p50_ms": 4.0,
+     "p95_ms": 8.0,
+     "p99_ms": 12.0
+    },
+    {
+     "name": "submit",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 13.21617227744316,
+     "p50_ms": 12.0,
+     "p95_ms": 20.0,
+     "p99_ms": 33.0
+    },
+    {
+     "name": "upload to result",
+     "count": 1175,
+     "failures": 0,
+     "per_second": 9.821094428139558,
+     "average_ms": 526.1651734476594,
+     "p50_ms": 520.0,
+     "p95_ms": 540.0,
+     "p99_ms": 560.0
+    }
+   ]
+  },
+  {
+   "user": "TableUser",
+   "users": 50,
+   "seconds": 120,
+   "jobs_per_second": 48.78380913360308,
+   "pages_per_second": 48.78380913360308,
+   "usage": {
+    "api": {
+     "cores_used": 0.48260266000085145,
+     "peak_memory_mb": 195.0078125
+    },
+    "worker": {
+     "cores_used": 0.358676111794776,
+     "peak_memory_mb": 1128.12890625
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 6.536656459946606,
+     "p50_ms": 6.0,
+     "p95_ms": 7.0,
+     "p99_ms": 9.0
+    },
+    {
+     "name": "queue wait",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 6.6336370370370465,
+     "p50_ms": 4.0,
+     "p95_ms": 13.0,
+     "p99_ms": 93.0
+    },
+    {
+     "name": "result",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 6.546487438244207,
+     "p50_ms": 5.0,
+     "p95_ms": 12.0,
+     "p99_ms": 35.0
+    },
+    {
+     "name": "status",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 5.230636811541019,
+     "p50_ms": 4.0,
+     "p95_ms": 9.0,
+     "p99_ms": 33.0
+    },
+    {
+     "name": "submit",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 17.0385553245543,
+     "p50_ms": 12.0,
+     "p95_ms": 27.0,
+     "p99_ms": 200.0
+    },
+    {
+     "name": "upload to result",
+     "count": 5805,
+     "failures": 0,
+     "per_second": 48.52283013748784,
+     "average_ms": 529.9535996969853,
+     "p50_ms": 520.0,
+     "p95_ms": 550.0,
+     "p99_ms": 760.0
+    }
+   ]
+  },
+  {
+   "user": "TableUser",
+   "users": 200,
+   "seconds": 120,
+   "jobs_per_second": 92.44517650716321,
+   "pages_per_second": 92.44517650716321,
+   "usage": {
+    "api": {
+     "cores_used": 1.0035529564965724,
+     "peak_memory_mb": 200.75390625
+    },
+    "worker": {
+     "cores_used": 0.6872553843943512,
+     "peak_memory_mb": 1128.12890625
+    }
+   },
+   "requests": [
+    {
+     "name": "processing",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 6.764474614815558,
+     "p50_ms": 7.0,
+     "p95_ms": 8.0,
+     "p99_ms": 9.0
+    },
+    {
+     "name": "queue wait",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 157.3697894546443,
+     "p50_ms": 150.0,
+     "p95_ms": 200.0,
+     "p99_ms": 260.0
+    },
+    {
+     "name": "result",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 258.62398070398785,
+     "p50_ms": 240.0,
+     "p95_ms": 530.0,
+     "p99_ms": 750.0
+    },
+    {
+     "name": "status",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 269.14264752355956,
+     "p50_ms": 240.0,
+     "p95_ms": 560.0,
+     "p99_ms": 780.0
+    },
+    {
+     "name": "submit",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 648.7434137432398,
+     "p50_ms": 620.0,
+     "p95_ms": 1100.0,
+     "p99_ms": 1400.0
+    },
+    {
+     "name": "upload to result",
+     "count": 11057,
+     "failures": 0,
+     "per_second": 91.9429097028256,
+     "average_ms": 1677.141014962731,
+     "p50_ms": 1600.0,
+     "p95_ms": 2200.0,
+     "p99_ms": 2500.0
+    }
+   ]
+  }
+ ],
+ "load_setup": {
+  "containers": 1,
+  "jobs": 2,
+  "pages": 1,
+  "threads": 1
+ }
+}

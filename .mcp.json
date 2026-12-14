@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "code-review-graph": {
+      "command": "code-review-graph",
+      "args": [
+        "serve"
+      ],
+      "cwd": "/Users/futuraiq/Projects/Office Beacon/ocria-nano",
+      "type": "stdio"
+    }
+  }
+}
